@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (default is dark; toggled via the .dark class on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --fg: #0b0a14;
+  --muted: #55526a;
+  --card: rgba(255, 255, 255, 0.8);
+  --line: rgba(124, 58, 237, 0.14);
+  --glow: rgba(139, 92, 246, 0.22);
+}
+
+.dark {
+  --bg: #08060f;
+  --fg: #f8f7ff;
+  --muted: #a8a3c2;
+  --card: rgba(20, 16, 36, 0.6);
+  --line: rgba(167, 139, 250, 0.22);
+  --glow: rgba(139, 92, 246, 0.35);
+}
+
+/* Vivid electric palette: overrides Tailwind's indigo scale so every
+   indigo-* class in the site uses these brighter violet tones. */
+@theme {
+  --color-indigo-300: #c4b5fd;
+  --color-indigo-400: #a78bfa;
+  --color-indigo-500: #8b5cf6;
+  --color-indigo-600: #7c3aed;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --font-sans: var(--font-heebo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Section anchors clear the sticky navbar */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Glassmorphism card with a delicate 1px border */
+.glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Soft glowing gradient behind hero elements */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% 0%, var(--glow), transparent 70%),
+    radial-gradient(35% 40% at 10% 30%, rgba(34, 211, 238, 0.18), transparent 70%),
+    radial-gradient(35% 40% at 90% 40%, rgba(236, 72, 153, 0.18), transparent 70%);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #22d3ee, #a78bfa 45%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
